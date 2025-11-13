@@ -4,6 +4,7 @@ import MeetingDetail from './components/MeetingDetail';
 import SearchResults from './components/SearchResults';
 import CoverPage from './components/CoverPage';
 import IntroductionPage from './components/IntroductionPage';
+import ProjectProposal from './components/ProjectProposal';
 import { MEETINGS_DATA } from './constants';
 
 type Theme = 'light' | 'dark';
@@ -11,6 +12,7 @@ type Theme = 'light' | 'dark';
 const App: React.FC = () => {
   const [selectedMeetingId, setSelectedMeetingId] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [showProposal, setShowProposal] = useState(false);
   const [theme, setTheme] = useState<Theme>(() => {
     if (typeof window !== 'undefined' && window.localStorage) {
       const storedTheme = window.localStorage.getItem('theme') as Theme;
@@ -39,6 +41,7 @@ const App: React.FC = () => {
   const handleSelectMeeting = (id: number | null) => {
     setSelectedMeetingId(id);
     setSearchQuery('');
+    setShowProposal(false);
   };
 
   const selectedMeeting = MEETINGS_DATA.find(m => m.id === selectedMeetingId) || null;
@@ -76,9 +79,12 @@ const App: React.FC = () => {
         onSearchChange={setSearchQuery}
         theme={theme}
         onToggleTheme={handleToggleTheme}
+        onShowProposal={() => setShowProposal(true)}
       />
       <main className="flex-1 overflow-y-auto p-4 md:p-6">
-        {searchQuery ? (
+        {showProposal ? (
+          <ProjectProposal />
+        ) : searchQuery ? (
            <SearchResults 
               meetings={MEETINGS_DATA} 
               query={searchQuery}

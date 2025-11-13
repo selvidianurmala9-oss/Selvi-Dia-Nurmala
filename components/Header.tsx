@@ -22,9 +22,10 @@ interface HeaderProps {
   onSearchChange: (query: string) => void;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
+  onShowProposal: () => void;
 }
 
-const Header: React.FC<HeaderProps> = ({ meetings, selectedMeetingId, onSelectMeeting, searchQuery, onSearchChange, theme, onToggleTheme }) => {
+const Header: React.FC<HeaderProps> = ({ meetings, selectedMeetingId, onSelectMeeting, searchQuery, onSearchChange, theme, onToggleTheme, onShowProposal }) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -145,7 +146,15 @@ const Header: React.FC<HeaderProps> = ({ meetings, selectedMeetingId, onSelectMe
               </div>
             )}
           </div>
-           <button
+          <button
+            onClick={onShowProposal}
+            className="hidden md:flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all shadow-md hover:shadow-lg"
+            aria-label="Buka Proposal Proyek"
+          >
+            <SparklesIcon className="h-5 w-5" />
+            <span>Proposal</span>
+          </button>
+          <button
             onClick={onToggleTheme}
             className="p-2 rounded-full text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-avalanche-dark-bg transition-colors duration-200"
             aria-label="Toggle theme"
